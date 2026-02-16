@@ -6,7 +6,7 @@ import { PrismaClient, ShoppingItem } from '@prisma/client';
 export class PrismaService {
   private prisma: PrismaClient;
 
-  constructor(databaseUrl?: string) {
+  constructor() {
     this.prisma = new PrismaClient();
   }
 
@@ -44,27 +44,16 @@ export class PrismaService {
   }
 
   /**
-   * Get a single shopping item by ID
-   * @param id Item ID
-   * @returns Shopping item or null
-   */
-  async getItemById(id: string): Promise<ShoppingItem | null> {
-    return await this.prisma.shoppingItem.findUnique({
-      where: { id },
-    });
-  }
-
-  /**
    * Add a new shopping item
    * @param name Item name
    * @param bought Initial bought status (default: false)
    * @returns The created shopping item
    */
-  async addItem(name: string, bought: boolean = false): Promise<ShoppingItem> {
+  async addItem(name: string): Promise<ShoppingItem> {
     return await this.prisma.shoppingItem.create({
       data: {
         name,
-        bought,
+        bought: false,
       },
     });
   }
@@ -90,20 +79,6 @@ export class PrismaService {
   }
 
   /**
-   * Toggle the bought status of an item
-   * @param id Item ID
-   * @returns Updated item or null if not found
-   */
-  async toggleBought(id: string): Promise<ShoppingItem | null> {
-    const item = await this.getItemById(id);
-    if (!item) {
-      return null;
-    }
-
-    return await this.updateItem(id, { bought: !item.bought });
-  }
-
-  /**
    * Delete a shopping item
    * @param id Item ID
    * @returns True if deleted, false if not found
@@ -117,44 +92,5 @@ export class PrismaService {
     } catch (error) {
       return false;
     }
-  }
-
-  /**
-   * Delete all shopping items
-   * @returns Number of items deleted
-   */
-  async deleteAllItems(): Promise<number> {
-    const result = await this.prisma.shoppingItem.deleteMany({});
-    return result.count;
-  }
-
-  /**
-   * Get items by bought status
-   * @param bought Bought status to filter by
-   * @returns Array of shopping items
-   */
-  async getItemsByStatus(bought: boolean): Promise<ShoppingItem[]> {
-    return await this.prisma.shoppingItem.findMany({
-      where: { bought },
-      orderBy: {
-        createdAt: 'desc',
-      },
-    });
-  }
-
-  /**
-   * Get count of all items
-   * @returns Total number of items
-   */
-  async getItemCount(): Promise<number> {
-    return await this.prisma.shoppingItem.count();
-  }
-
-  /**
-   * Get Prisma Client instance
-   * @returns Prisma Client
-   */
-  getClient(): PrismaClient {
-    return this.prisma;
   }
 }

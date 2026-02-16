@@ -1,27 +1,39 @@
 import { AddItemDto, ItemDto, UpdateItemDto } from '@org/dto';
+import { PrismaService } from './prisma.service';
 
 /**
  * API Service
  * Encapsulates business logic for API endpoints
  */
 export class ApiService {
+  private prismaService: PrismaService;
+
+  constructor() {
+    this.prismaService = new PrismaService();
+  }
+
   /**
    * Get welcome message
    * @returns Welcome message object
    */
-  items(): ItemDto[] {
-    return [];
+  async items(): Promise<ItemDto[]> {
+    const items = await this.prismaService.getAllItems();
+    return items.map((item) => ({
+      id: item.id,
+      name: item.name,
+      bought: item.bought,
+    } satisfies ItemDto));
   }
 
-  addItem(item: AddItemDto): void {
-    return;
+  async addItem(item: AddItemDto): Promise<void> {
+    this.prismaService.addItem(item.name);
   }
 
-  updateItem(id: string, item: UpdateItemDto): void {
-    return;
+  async updateItem(id: string, item: UpdateItemDto): Promise<void> {
+    this.prismaService.updateItem(id, item);
   }
 
-  deleteItem(id: string): void {
-    return;
+  async deleteItem(id: string): Promise<void> {
+    this.prismaService.deleteItem(id);
   }
 }

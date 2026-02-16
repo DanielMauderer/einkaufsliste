@@ -1,18 +1,15 @@
 export interface ItemDto {
   id: string;
   name: string;
-  quantity: number;
-  unit: string;
+  bought: boolean;
 }
 
 export interface AddItemDto {
   name: string;
-  quantity: number;
-  unit: string;
 }
 
 export interface UpdateItemDto {
+  id: string;
   name: string;
-  quantity: number;
-  unit: string;
+  bought: boolean;
 }
