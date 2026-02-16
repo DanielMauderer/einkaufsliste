@@ -11,49 +11,65 @@
  * Please import the `PrismaClient` class from the `client.ts` file instead.
  */
 
-import * as runtime from "@prisma/client/runtime/client"
+import * as runtime from "@prisma/client/runtime/library"
 import type * as Prisma from "./prismaNamespace.js"
 
 
 const config: runtime.GetPrismaClientConfig = {
-  "previewFeatures": [],
-  "clientVersion": "7.4.0",
-  "engineVersion": "ab56fe763f921d033a6c195e7ddeb3e255bdbb57",
+  "generator": {
+    "name": "client",
+    "provider": {
+      "fromEnvVar": null,
+      "value": "prisma-client"
+    },
+    "output": {
+      "value": "/home/maudi/git/playground/bewerbung/einkaufsliste/backend/generated/prisma",
+      "fromEnvVar": null
+    },
+    "config": {
+      "engineType": "library"
+    },
+    "binaryTargets": [
+      {
+        "fromEnvVar": null,
+        "value": "rhel-openssl-3.0.x",
+        "native": true
+      }
+    ],
+    "previewFeatures": [],
+    "sourceFilePath": "/home/maudi/git/playground/bewerbung/einkaufsliste/prisma/schema.prisma",
+    "isCustomOutput": true
+  },
+  "relativePath": "../../../prisma",
+  "clientVersion": "6.19.2",
+  "engineVersion": "c2990dca591cba766e3b7ef5d9e8a84796e47ab7",
+  "datasourceNames": [
+    "db"
+  ],
   "activeProvider": "mongodb",
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client\"\n  output   = \"../backend/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"mongodb\"\n}\n\nmodel ShoppingItem {\n  id        String   @id @default(auto()) @map(\"_id\") @db.ObjectId\n  name      String\n  bought    Boolean  @default(false)\n  createdAt DateTime @default(now())\n}\n",
+  "inlineDatasources": {
+    "db": {
+      "url": {
+        "fromEnvVar": "DATABASE_URL",
+        "value": null
+      }
+    }
+  },
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client\"\n  output   = \"../backend/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"mongodb\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel ShoppingItem {\n  id        String   @id @default(auto()) @map(\"_id\") @db.ObjectId\n  name      String\n  bought    Boolean  @default(false)\n  createdAt DateTime @default(now())\n}\n",
+  "inlineSchemaHash": "abdef0e367510b565715e894e219dea677fdb47226204d914e4e80cf6f538c2c",
+  "copyEngine": true,
   "runtimeDataModel": {
     "models": {},
     "enums": {},
     "types": {}
   },
-  "parameterizationSchema": {
-    "strings": [],
-    "graph": ""
-  }
+  "dirname": ""
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"ShoppingItem\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\",\"dbName\":\"_id\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"bought\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
-config.parameterizationSchema = {
-  strings: JSON.parse("[\"where\",\"ShoppingItem.findUnique\",\"ShoppingItem.findUniqueOrThrow\",\"orderBy\",\"cursor\",\"ShoppingItem.findFirst\",\"ShoppingItem.findFirstOrThrow\",\"ShoppingItem.findMany\",\"data\",\"ShoppingItem.createOne\",\"ShoppingItem.createMany\",\"ShoppingItem.updateOne\",\"ShoppingItem.updateMany\",\"create\",\"update\",\"ShoppingItem.upsertOne\",\"ShoppingItem.deleteOne\",\"ShoppingItem.deleteMany\",\"having\",\"_count\",\"_min\",\"_max\",\"ShoppingItem.groupBy\",\"ShoppingItem.aggregate\",\"AND\",\"OR\",\"NOT\",\"id\",\"name\",\"bought\",\"createdAt\",\"equals\",\"in\",\"notIn\",\"lt\",\"lte\",\"gt\",\"gte\",\"not\",\"contains\",\"startsWith\",\"endsWith\",\"set\"]"),
-  graph: "LAcOBxgAACMAMBkAAAQAEBoAACMAMBsBAAAAARwBACQAIR0gACUAIR5AACYAIQEAAAABACABAAAAAQAgBxgAACMAMBkAAAQAEBoAACMAMBsBACQAIRwBACQAIR0gACUAIR5AACYAIQADAAAABAAgAwAABQAwBAAAAQAgAwAAAAQAIAMAAAUAMAQAAAEAIAMAAAAEACADAAAFADAEAAABACAEGwEAAAABHAEAAAABHSAAAAABHkAAAAABAQgAAAkAIAQbAQAAAAEcAQAAAAEdIAAAAAEeQAAAAAEBCAAACwAwAxwBACoAIR0gACsAIR5AACwAIQIAAAABACAIAAANACADHAEAKgAhHSAAKwAhHkAALAAhAgAAAAQAIAgAAA8AIAMAAAABACANAAAJACAOAAANACABAAAAAQAgAQAAAAQAIAMTAAAnACAUAAApACAVAAAoACAHGAAAGAAwGQAAFQAQGgAAGAAwGwEAGQAhHAEAGQAhHSAAGgAhHkAAGwAhAwAAAAQAIAMAABQAMBIAABUAIAMAAAAEACADAAAFADAEAAABACAHGAAAGAAwGQAAFQAQGgAAGAAwGwEAGQAhHAEAGQAhHSAAGgAhHkAAGwAhDhMAAB0AIBQAACIAIBUAACIAIB8BAAAAASABAAAABCEBAAAABCIBAAAAASMBAAAAASQBAAAAASUBAAAAASYBACEAIScBAAAAASgBAAAAASkBAAAAAQUTAAAdACAUAAAgACAVAAAgACAfIAAAAAEmIAAfACELEwAAHQAgFAAAHgAgFQAAHgAgH0AAAAABIEAAAAAEIUAAAAAEIkAAAAABI0AAAAABJEAAAAABJUAAAAABJkAAHAAhCxMAAB0AIBQAAB4AIBUAAB4AIB9AAAAAASBAAAAABCFAAAAABCJAAAAAASNAAAAAASRAAAAAASVAAAAAASZAABwAIQgfAgAAAAEgAgAAAAQhAgAAAAQiAgAAAAEjAgAAAAEkAgAAAAElAgAAAAEmAgAdACEIH0AAAAABIEAAAAAEIUAAAAAEIkAAAAABI0AAAAABJEAAAAABJUAAAAABJkAAHgAhBRMAAB0AIBQAACAAIBUAACAAIB8gAAAAASYgAB8AIQIfIAAAAAEmIAAgACEOEwAAHQAgFAAAIgAgFQAAIgAgHwEAAAABIAEAAAAEIQEAAAAEIgEAAAABIwEAAAABJAEAAAABJQEAAAABJgEAIQAhJwEAAAABKAEAAAABKQEAAAABCx8BAAAAASABAAAABCEBAAAABCIBAAAAASMBAAAAASQBAAAAASUBAAAAASYBACIAIScBAAAAASgBAAAAASkBAAAAAQcYAAAjADAZAAAEABAaAAAjADAbAQAkACEcAQAkACEdIAAlACEeQAAmACELHwEAAAABIAEAAAAEIQEAAAAEIgEAAAABIwEAAAABJAEAAAABJQEAAAABJgEAIgAhJwEAAAABKAEAAAABKQEAAAABAh8gAAAAASYgACAAIQgfQAAAAAEgQAAAAAQhQAAAAAQiQAAAAAEjQAAAAAEkQAAAAAElQAAAAAEmQAAeACEAAAABKgEAAAABASogAAAAAQEqQAAAAAEAAAMTAAQUAAUVAAYAAAADEwAEFAAFFQAGAQIBAgMBBQYBBgcBBwgBCQoBCgwCCw4BDBACDxEBEBIBERMCFhYDFxcH"
-}
+config.runtimeDataModel = JSON.parse("{\"models\":{\"ShoppingItem\":{\"dbName\":null,\"schema\":null,\"fields\":[{\"name\":\"id\",\"dbName\":\"_id\",\"kind\":\"scalar\",\"isList\":false,\"isRequired\":true,\"isUnique\":false,\"isId\":true,\"isReadOnly\":false,\"hasDefaultValue\":true,\"type\":\"String\",\"nativeType\":[\"ObjectId\",[]],\"default\":{\"name\":\"auto\",\"args\":[]},\"isGenerated\":false,\"isUpdatedAt\":false},{\"name\":\"name\",\"kind\":\"scalar\",\"isList\":false,\"isRequired\":true,\"isUnique\":false,\"isId\":false,\"isReadOnly\":false,\"hasDefaultValue\":false,\"type\":\"String\",\"nativeType\":null,\"isGenerated\":false,\"isUpdatedAt\":false},{\"name\":\"bought\",\"kind\":\"scalar\",\"isList\":false,\"isRequired\":true,\"isUnique\":false,\"isId\":false,\"isReadOnly\":false,\"hasDefaultValue\":true,\"type\":\"Boolean\",\"nativeType\":null,\"default\":false,\"isGenerated\":false,\"isUpdatedAt\":false},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"isList\":false,\"isRequired\":true,\"isUnique\":false,\"isId\":false,\"isReadOnly\":false,\"hasDefaultValue\":true,\"type\":\"DateTime\",\"nativeType\":null,\"default\":{\"name\":\"now\",\"args\":[]},\"isGenerated\":false,\"isUpdatedAt\":false}],\"primaryKey\":null,\"uniqueFields\":[],\"uniqueIndexes\":[],\"isGenerated\":false}},\"enums\":{},\"types\":{}}")
+config.engineWasm = undefined
+config.compilerWasm = undefined
 
-async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
-  const { Buffer } = await import('node:buffer')
-  const wasmArray = Buffer.from(wasmBase64, 'base64')
-  return new WebAssembly.Module(wasmArray)
-}
-
-config.compilerWasm = {
-  getRuntime: async () => await import("@prisma/client/runtime/query_compiler_fast_bg.mongodb.mjs"),
-
-  getQueryCompilerWasmModule: async () => {
-    const { wasm } = await import("@prisma/client/runtime/query_compiler_fast_bg.mongodb.wasm-base64.mjs")
-    return await decodeBase64AsWasm(wasm)
-  },
-
-  importName: "./query_compiler_fast_bg.js"
-}
 
 
 
@@ -72,7 +88,7 @@ export interface PrismaClientConstructor {
    * const shoppingItems = await prisma.shoppingItem.findMany()
    * ```
    * 
-   * Read more in our [docs](https://pris.ly/d/client).
+   * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client).
    */
 
   new <
@@ -80,7 +96,7 @@ export interface PrismaClientConstructor {
     LogOpts extends LogOptions<Options> = LogOptions<Options>,
     OmitOpts extends Prisma.PrismaClientOptions['omit'] = Options extends { omit: infer U } ? U : Prisma.PrismaClientOptions['omit'],
     ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
-  >(options: Prisma.Subset<Options, Prisma.PrismaClientOptions> ): PrismaClient<LogOpts, OmitOpts, ExtArgs>
+  >(options?: Prisma.Subset<Options, Prisma.PrismaClientOptions> ): PrismaClient<LogOpts, OmitOpts, ExtArgs>
 }
 
 /**
@@ -94,12 +110,12 @@ export interface PrismaClientConstructor {
  * const shoppingItems = await prisma.shoppingItem.findMany()
  * ```
  * 
- * Read more in our [docs](https://pris.ly/d/client).
+ * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client).
  */
 
 export interface PrismaClient<
   in LogOpts extends Prisma.LogLevel = never,
-  in out OmitOpts extends Prisma.PrismaClientOptions['omit'] = undefined,
+  in out OmitOpts extends Prisma.PrismaClientOptions['omit'] = Prisma.PrismaClientOptions['omit'],
   in out ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > {
   [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['other'] }
@@ -144,9 +160,10 @@ export interface PrismaClient<
    * })
    * ```
    * 
-   * Read more in our [docs](https://pris.ly/d/raw-queries).
+   * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/raw-database-access).
    */
   $runCommandRaw(command: Prisma.InputJsonObject): Prisma.PrismaPromise<Prisma.JsonObject>
+
   $extends: runtime.Types.Extensions.ExtendsHook<"extends", Prisma.TypeMapCb<OmitOpts>, ExtArgs, runtime.Types.Utils.Call<Prisma.TypeMapCb<OmitOpts>, {
     extArgs: ExtArgs
   }>>
@@ -162,6 +179,7 @@ export interface PrismaClient<
   get shoppingItem(): Prisma.ShoppingItemDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
-export function getPrismaClientClass(): PrismaClientConstructor {
+export function getPrismaClientClass(dirname: string): PrismaClientConstructor {
+  config.dirname = dirname
   return runtime.getPrismaClient(config) as unknown as PrismaClientConstructor
 }

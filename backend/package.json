@@ -67,10 +67,10 @@
   },
   "dependencies": {
     "@org/dto": "*",
-    "@prisma/client": "^7.4.0",
+    "@prisma/client": "^v6.19",
     "express": "^4.21.2"
   },
   "devDependencies": {
-    "prisma": "^7.4.0"
+    "prisma": "^v6.19"
   }
 }

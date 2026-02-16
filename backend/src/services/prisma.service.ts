@@ -7,28 +7,8 @@ export class PrismaService {
   private prisma: PrismaClient;
 
   constructor() {
+    // Initialize PrismaClient once with explicit options
     this.prisma = new PrismaClient();
-  }
-
-  /**
-   * Connect to the database
-   */
-  async connect(): Promise<void> {
-    try {
-      await this.prisma.$connect();
-      console.log('Successfully connected to MongoDB via Prisma');
-    } catch (error) {
-      console.error('Prisma connection error:', error);
-      throw error;
-    }
-  }
-
-  /**
-   * Disconnect from the database
-   */
-  async disconnect(): Promise<void> {
-    await this.prisma.$disconnect();
-    console.log('Disconnected from MongoDB');
   }
 
   /**
@@ -92,5 +72,13 @@ export class PrismaService {
     } catch (error) {
       return false;
     }
+  }
+
+  /**
+   * Disconnect from the database
+   * Should be called when shutting down the application
+   */
+  async disconnect(): Promise<void> {
+    await this.prisma.$disconnect();
   }
 }
