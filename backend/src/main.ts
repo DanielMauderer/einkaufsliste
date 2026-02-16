@@ -13,7 +13,7 @@ const apiService = new ApiService();
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 app.get('/api', (req, res) => {
-  const response = apiService.getWelcomeMessage();
+  const response = apiService.items();
   res.send(response);
 });
 

@@ -3,4 +3,4 @@
  * Used by both frontend and backend
  */
 
-export * from './lib/welcome.dto.js';
+export * from './lib/items.dto.js';
