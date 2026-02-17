@@ -9,7 +9,5 @@ export interface AddItemDto {
 }
 
 export interface UpdateItemDto {
-  id: string;
-  name: string;
   bought: boolean;
 }

@@ -1,15 +1,15 @@
 import { AddItemDto, ItemDto, UpdateItemDto } from '@org/dto';
-import { PrismaService } from './prisma.service';
+import { MongooseService } from './mongoose.service';
 
 /**
  * API Service
  * Encapsulates business logic for API endpoints
  */
 export class ApiService {
-  private prismaService: PrismaService;
+  private mongooseService: MongooseService;
 
   constructor() {
-    this.prismaService = new PrismaService();
+    this.mongooseService = new MongooseService();
   }
 
   /**
@@ -17,23 +17,37 @@ export class ApiService {
    * @returns Welcome message object
    */
   async items(): Promise<ItemDto[]> {
-    const items = await this.prismaService.getAllItems();
+    const items = await this.mongooseService.getAllItems();
     return items.map((item) => ({
-      id: item.id,
+      id: item._id.toString(),
       name: item.name,
       bought: item.bought,
     } satisfies ItemDto));
   }
 
-  async addItem(item: AddItemDto): Promise<void> {
-    this.prismaService.addItem(item.name);
+  async addItem(item: AddItemDto): Promise<ItemDto> {
+    const newItem = await this.mongooseService.addItem(item.name);
+    return {
+      id: newItem._id.toString(),
+      name: newItem.name,
+      bought: newItem.bought,
+    } satisfies ItemDto;
   }
 
-  async updateItem(id: string, item: UpdateItemDto): Promise<void> {
-    this.prismaService.updateItem(id, item);
+  async updateItem(id: string, item: UpdateItemDto): Promise<ItemDto> {
+    const updatedItem = await this.mongooseService.updateItem(id, item);
+    if (!updatedItem) {
+      throw new Error('Item not found');
+    }
+    return {
+      id: updatedItem._id.toString(),
+      name: updatedItem.name,
+      bought: updatedItem.bought,
+    } satisfies ItemDto;
   }
 
-  async deleteItem(id: string): Promise<void> {
-    this.prismaService.deleteItem(id);
+  async deleteItem(id: string): Promise<{ success: boolean }> {
+    const success = await this.mongooseService.deleteItem(id);
+    return { success };
   }
 }

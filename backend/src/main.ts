@@ -11,6 +11,9 @@ import { AddItemDto } from '@org/dto';
 const app = express();
 const apiService = new ApiService();
 
+// Parse JSON request bodies
+app.use(express.json());
+
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 app.get('/items', async (req, res) => {
