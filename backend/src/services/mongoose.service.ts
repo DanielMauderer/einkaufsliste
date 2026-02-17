@@ -1,5 +1,8 @@
 import mongoose from 'mongoose';
-import { ShoppingItemModel, IShoppingItem } from '../models/shopping-item.model';
+import {
+  ShoppingItemModel,
+  IShoppingItem,
+} from '../models/shopping-item.model';
 
 /**
  * Mongoose Service
@@ -21,7 +24,8 @@ export class MongooseService {
     }
 
     try {
-      const dbUrl = process.env.DATABASE_URL || 'mongodb://localhost:27017/einkaufsliste';
+      const dbUrl =
+        process.env.DATABASE_URL || 'mongodb://localhost:27017/einkaufsliste';
       await mongoose.connect(dbUrl);
       this.isConnected = true;
       console.log('✅ Connected to MongoDB via Mongoose');

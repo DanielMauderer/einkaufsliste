@@ -18,11 +18,14 @@ export class ApiService {
    */
   async items(): Promise<ItemDto[]> {
     const items = await this.mongooseService.getAllItems();
-    return items.map((item) => ({
-      id: item._id.toString(),
-      name: item.name,
-      bought: item.bought,
-    } satisfies ItemDto));
+    return items.map(
+      (item) =>
+        ({
+          id: item._id.toString(),
+          name: item.name,
+          bought: item.bought,
+        } satisfies ItemDto)
+    );
   }
 
   async addItem(item: AddItemDto): Promise<ItemDto> {

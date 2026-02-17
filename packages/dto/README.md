@@ -20,7 +20,7 @@ import { WelcomeDto } from '@org/dto';
 
 const response: WelcomeDto = {
   message: 'Hello',
-  timestamp: new Date()
+  timestamp: new Date(),
 };
 ```
 
@@ -29,7 +29,7 @@ const response: WelcomeDto = {
 ```typescript
 import { WelcomeDto } from '@org/dto';
 
-const data: WelcomeDto = await fetch('/api').then(r => r.json());
+const data: WelcomeDto = await fetch('/api').then((r) => r.json());
 ```
 
 ## Adding New DTOs
