@@ -24,7 +24,7 @@ export function useShoppingList(): ShoppingListStore {
       if (!response.ok) {
         throw new Error('Failed to fetch items');
       }
-      const data = await response.json() as ItemDto[];
+      const data = (await response.json()) as ItemDto[];
       setItems(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
@@ -53,7 +53,7 @@ export function useShoppingList(): ShoppingListStore {
         throw new Error('Failed to add item');
       }
 
-      const newItem = await response.json() as ItemDto;
+      const newItem = (await response.json()) as ItemDto;
       setItems((prevItems) => [...prevItems, newItem]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
@@ -72,7 +72,7 @@ export function useShoppingList(): ShoppingListStore {
         throw new Error('Failed to delete item');
       }
 
-      const data = await response.json() as { success: boolean };
+      const data = (await response.json()) as { success: boolean };
       if (data.success) {
         setItems((prevItems) => prevItems.filter((item) => item.id !== id));
       }
@@ -82,33 +82,40 @@ export function useShoppingList(): ShoppingListStore {
     }
   }, []);
 
-  const toggleItemBought = useCallback(async (id: string) => {
-    const item = items.find((i) => i.id === id);
-    if (!item) return;
+  const toggleItemBought = useCallback(
+    async (id: string) => {
+      const item = items.find((i) => i.id === id);
+      if (!item) return;
 
-    try {
-      setError(null);
-      const response = await fetch(`/items/${id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ bought: !item.bought } satisfies UpdateItemDto),
-      });
+      try {
+        setError(null);
+        const response = await fetch(`/items/${id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            bought: !item.bought,
+          } satisfies UpdateItemDto),
+        });
 
-      if (!response.ok) {
-        throw new Error('Failed to update item');
+        if (!response.ok) {
+          throw new Error('Failed to update item');
+        }
+
+        const updatedItem = (await response.json()) as ItemDto;
+        setItems((prevItems) =>
+          prevItems.map((item) =>
+            item.id === updatedItem.id ? updatedItem : item
+          )
+        );
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'An error occurred');
+        console.error('Error updating item:', err);
       }
-
-      const updatedItem = await response.json() as ItemDto;
-      setItems((prevItems) =>
-        prevItems.map((item) => (item.id === updatedItem.id ? updatedItem : item))
-      );
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
-      console.error('Error updating item:', err);
-    }
-  }, [items]);
+    },
+    [items]
+  );
 
   // Fetch items on mount
   useEffect(() => {

@@ -9,7 +9,7 @@ import {
  * Handles MongoDB connection and operations for shopping items using Mongoose ODM
  */
 export class MongooseService {
-  private isConnected: boolean = false;
+  private isConnected = false;
 
   constructor() {
     this.connect();
@@ -28,9 +28,9 @@ export class MongooseService {
         process.env.DATABASE_URL || 'mongodb://localhost:27017/einkaufsliste';
       await mongoose.connect(dbUrl);
       this.isConnected = true;
-      console.log('✅ Connected to MongoDB via Mongoose');
+      console.log('Connected');
     } catch (error) {
-      console.error('❌ MongoDB connection error:', error);
+      console.error('Connection error:', error);
       throw error;
     }
   }
@@ -68,7 +68,7 @@ export class MongooseService {
    */
   async updateItem(
     id: string,
-    updates: Partial<Pick<IShoppingItem, 'name' | 'bought'>>
+    updates: Partial<IShoppingItem>
   ): Promise<IShoppingItem | null> {
     await this.connect();
     try {
@@ -78,6 +78,7 @@ export class MongooseService {
         { new: true } // Return the updated document
       ).exec();
     } catch (error) {
+      console.error('Error updating item:', error);
       return null;
     }
   }
@@ -93,6 +94,7 @@ export class MongooseService {
       const result = await ShoppingItemModel.findByIdAndDelete(id).exec();
       return result !== null;
     } catch (error) {
+      console.error('Error deleting item');
       return false;
     }
   }
@@ -105,7 +107,7 @@ export class MongooseService {
     if (this.isConnected) {
       await mongoose.disconnect();
       this.isConnected = false;
-      console.log('👋 Disconnected from MongoDB');
+      console.log('Disconnected from MongoDB');
     }
   }
 }

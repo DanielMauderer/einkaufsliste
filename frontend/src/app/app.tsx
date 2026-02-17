@@ -22,7 +22,7 @@ export function App() {
     };
 
     document.addEventListener('focusout', handleFocusOut);
-    
+
     return () => {
       document.removeEventListener('focusout', handleFocusOut);
     };
@@ -31,25 +31,27 @@ export function App() {
   return (
     <div className="flex flex-col items-center gap-4 border border-gray-300 rounded-md w-3/4 h-3/4 bg-gray-100 p-4">
       <h1 className="text-2xl font-bold">Einkaufsliste</h1>
-      
+
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
           {error}
         </div>
       )}
-      
+
       {isLoading && <p className="text-gray-500">Loading...</p>}
-      
+
       <div className="flex flex-col items-center flex-grow-1 overflow-y-auto w-full p-4 border bg-white rounded-md border-white shadow-md">
         {items.map((item) => (
-          <div key={item.id} className="flex flex-row items-center gap-2 w-full hover:bg-gray-100 rounded-md p-2" onClick={() => toggleItemBought(item.id)}>
-            <input
-              className="w-4 h-4"
-              type="checkbox"
-              checked={item.bought}
-            />
+          <div
+            key={item.id}
+            className="flex flex-row items-center gap-2 w-full hover:bg-gray-100 rounded-md p-2"
+            onClick={() => toggleItemBought(item.id)}
+          >
+            <input className="w-4 h-4" type="checkbox" checked={item.bought} />
 
-            <p className="text-lg font-bold flex flex-grow-1 wrap-anywhere">{item.name}</p>
+            <p className="text-lg font-bold flex flex-grow-1 wrap-anywhere">
+              {item.name}
+            </p>
             <button
               className="bg-red-500 text-white rounded-md p-1"
               onClick={(e) => {

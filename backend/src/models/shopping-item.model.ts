@@ -1,11 +1,11 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema, Document, Types } from 'mongoose';
 
 /**
  * ShoppingItem Interface
  * Defines the structure of a shopping item
  */
 export interface IShoppingItem extends Document {
-  _id: string;
+  _id: Types.ObjectId;
   name: string;
   bought: boolean;
   createdAt: Date;
