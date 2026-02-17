@@ -46,7 +46,7 @@ export function App() {
           >
             <input className="w-4 h-4" type="checkbox" checked={item.bought} />
 
-            <p className="text-lg font-bold flex flex-grow-1 wrap-anywhere">
+            <p className={`text-lg font-bold flex flex-grow-1 wrap-anywhere ${item.bought ? 'line-through' : ''}`} >
               {item.name}
             </p>
             <button
