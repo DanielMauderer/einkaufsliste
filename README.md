@@ -13,6 +13,9 @@ getestet mit node 24.13.0
 > npx nx run-many --target=serve --projects=frontend,backend
 
 ## Verwendete Libraries 
+### Workspace
+- nx
+
 ### Frontend 
 - tailwindcss
 - react 
