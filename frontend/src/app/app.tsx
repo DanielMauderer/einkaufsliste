@@ -1,73 +1,60 @@
 // Uncomment this line to use CSS modules
 // import styles from './app.module.css';
 
-import { ItemDto, AddItemDto, UpdateItemDto } from '@org/dto';
-import { useEffect, useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { useShoppingList } from '../services/shopping-list.service';
 
 export function App() {
-  // Example: Frontend can now use the shared DTO
-  const [items, setItems] = useState<ItemDto[]>([]);
+  const { items, isLoading, error, addItem, deleteItem, toggleItemBought } =
+    useShoppingList();
 
   const [newItemName, setNewItemName] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    fetch('/items')
-      .then((response) => response.json() as Promise<ItemDto[]>)
-      .then((data) => {
-        setItems(data);
-      });
+    inputRef.current?.focus();
+    const handleFocusOut = () => {
+      setTimeout(() => {
+        if (document.activeElement !== inputRef.current) {
+          inputRef.current?.focus();
+        }
+      }, 0);
+    };
+
+    document.addEventListener('focusout', handleFocusOut);
+    
+    return () => {
+      document.removeEventListener('focusout', handleFocusOut);
+    };
   }, []);
 
-  useEffect(() => {
-    console.log(items);
-  }, [items]);
-
   return (
-    <div>
+    <div className="flex flex-col items-center gap-4 border border-gray-300 rounded-md w-3/4 h-3/4 bg-gray-100 p-4">
       <h1 className="text-2xl font-bold">Einkaufsliste</h1>
-      <div className="flex flex-col items-center gap-2">
+      
+      {error && (
+        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          {error}
+        </div>
+      )}
+      
+      {isLoading && <p className="text-gray-500">Loading...</p>}
+      
+      <div className="flex flex-col items-center flex-grow-1 overflow-y-auto w-full p-4 border bg-white rounded-md border-white shadow-md">
         {items.map((item) => (
-          <div key={item.id} className="flex flex-row items-center gap-2">
+          <div key={item.id} className="flex flex-row items-center gap-2 w-full hover:bg-gray-100 rounded-md p-2" onClick={() => toggleItemBought(item.id)}>
             <input
               className="w-4 h-4"
               type="checkbox"
               checked={item.bought}
-              onChange={() => {
-                fetch(`/items/${item.id}`, {
-                  method: 'PUT',
-                  headers: {
-                    'Content-Type': 'application/json',
-                  },
-                  body: JSON.stringify({
-                    bought: !item.bought,
-                  } satisfies UpdateItemDto),
-                })
-                  .then((response) => response.json() as Promise<ItemDto>)
-                  .then((data) => {
-                    setItems(
-                      items.map((item) => (item.id === data.id ? data : item))
-                    );
-                  });
-              }}
             />
 
-            <p>{item.name}</p>
+            <p className="text-lg font-bold flex flex-grow-1 wrap-anywhere">{item.name}</p>
             <button
-              className="bg-red-500 text-white rounded-md p-2"
-              onClick={() => {
-                fetch(`/items/${item.id}`, {
-                  method: 'DELETE',
-                })
-                  .then(
-                    (response) =>
-                      response.json() as Promise<{ success: boolean }>
-                  )
-                  .then((data) => {
-                    if (data.success) {
-                      console.log('Item deleted', item.id);
-                      setItems(items.filter((i) => i.id !== item.id));
-                    }
-                  });
+              className="bg-red-500 text-white rounded-md p-1"
+              onClick={(e) => {
+                e.stopPropagation();
+                deleteItem(item.id);
               }}
             >
               <svg
@@ -90,32 +77,28 @@ export function App() {
       </div>
       <div className="flex flex-row items-center gap-2">
         <input
-          className="border border-gray-300 rounded-md p-2"
+          ref={inputRef}
+          className="border border-gray-300 rounded-md p-2 bg-white"
           type="text"
           value={newItemName}
           onChange={(e) => setNewItemName(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              addItem(newItemName);
+              setNewItemName('');
+            }
+          }}
         />
 
         <button
           className="bg-blue-500 text-white rounded-md p-2"
-          onClick={() => {
-            if (newItemName.trim() === '') {
-              return;
+          onClick={async () => {
+            try {
+              await addItem(newItemName);
+              setNewItemName('');
+            } catch (err) {
+              // Error already handled in the service
             }
-            fetch('/items', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({ name: newItemName } satisfies AddItemDto),
-            })
-              .then((response) => response.json() as Promise<ItemDto>)
-              .then((data) => {
-                setItems([...items, data]);
-              })
-              .then(() => {
-                setNewItemName('');
-              });
           }}
         >
           Add Item
