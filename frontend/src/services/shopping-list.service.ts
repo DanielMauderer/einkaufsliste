@@ -117,7 +117,6 @@ export function useShoppingList(): ShoppingListStore {
     [items]
   );
 
-  // Fetch items on mount
   useEffect(() => {
     fetchItems();
   }, [fetchItems]);

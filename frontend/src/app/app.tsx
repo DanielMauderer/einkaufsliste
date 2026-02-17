@@ -1,6 +1,3 @@
-// Uncomment this line to use CSS modules
-// import styles from './app.module.css';
-
 import { useState, useRef, useEffect } from 'react';
 import { useShoppingList } from '../services/shopping-list.service';
 
@@ -99,7 +96,7 @@ export function App() {
               await addItem(newItemName);
               setNewItemName('');
             } catch (err) {
-              // Error already handled in the service
+              console.error('Error adding item:', err);
             }
           }}
         >
